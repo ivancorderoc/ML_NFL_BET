@@ -1,0 +1,52 @@
+games: train 4796 (2002-2019) · test 1881 (2020-2026, up to 2026-12-10)
+
+## Baselines on the test seasons
+  always home              acc 0.537 · logloss 0.6927 · brier 0.2498 · auc 0.500
+  betting favorite         acc 0.667 · logloss 0.6363 · brier 0.2221 · auc 0.660
+  logistic on the spread   acc 0.667 · logloss 0.6068 · brier 0.2099 · auc 0.729
+
+## The deployed model's recipe (CatBoost defaults, same split)
+  with total_points (leak) acc 0.604 · logloss 0.6519 · brier 0.2306 · auc 0.654
+  without total_points     acc 0.600 · logloss 0.6558 · brier 0.2321 · auc 0.650
+
+## Feature sets (logistic regression, CV log loss on 2016-2019)
+  spread only                     CV logloss 0.6103 acc 0.660 | test acc 0.667 logloss 0.6069
+  lines                           CV logloss 0.6104 acc 0.660 | test acc 0.667 logloss 0.6065
+  lines + Elo                     CV logloss 0.6099 acc 0.664 | test acc 0.667 logloss 0.6071
+  lines + Elo + form              CV logloss 0.6103 acc 0.662 | test acc 0.667 logloss 0.6076
+  app features                    CV logloss 0.6112 acc 0.662 | test acc 0.668 logloss 0.6097
+  all features                    CV logloss 0.6110 acc 0.664 | test acc 0.667 logloss 0.6098
+  no market (Elo, form, context)  CV logloss 0.6261 acc 0.644 | test acc 0.634 logloss 0.6371
+  chosen by CV (app-servable only): lines + Elo
+
+## Coarse-to-fine search (lines + Elo)
+  logreg   coarse  20 trials in     1s · stage best logloss 0.6093 acc 0.661 · overall best 0.6093
+  logreg   fine    15 trials in     1s · stage best logloss 0.6093 acc 0.661 · overall best 0.6093
+  lgbm     coarse  40 trials in    57s · stage best logloss 0.6142 acc 0.660 · overall best 0.6142
+  lgbm     fine    25 trials in    22s · stage best logloss 0.6148 acc 0.658 · overall best 0.6142
+  catboost coarse  20 trials in    75s · stage best logloss 0.6128 acc 0.660 · overall best 0.6128
+  catboost fine    12 trials in    41s · stage best logloss 0.6124 acc 0.658 · overall best 0.6124
+
+## Tuned models on the test seasons
+  logreg                   acc 0.667 · logloss 0.6079 · brier 0.2103 · auc 0.728
+  lgbm                     acc 0.669 · logloss 0.6089 · brier 0.2109 · auc 0.724
+  catboost                 acc 0.668 · logloss 0.6065 · brier 0.2098 · auc 0.728
+  blend of the three       acc 0.666 · logloss 0.6066 · brier 0.2099 · auc 0.728
+
+  accuracy by season (blend vs betting favorite)
+    2020  model 0.672 · favorite 0.672 · 268 games
+    2021  model 0.620 · favorite 0.623 · 284 games
+    2022  model 0.667 · favorite 0.663 · 282 games
+    2023  model 0.670 · favorite 0.674 · 285 games
+    2024  model 0.702 · favorite 0.705 · 285 games
+    2025  model 0.658 · favorite 0.658 · 284 games
+    2026  model 0.674 · favorite 0.679 · 193 games
+
+## Synthetic data (best model, lines + Elo, test seasons)
+  real data only               acc 0.667 · logloss 0.6079 · brier 0.2103 · auc 0.728
+  SMOTE to 50/50               acc 0.667 · logloss 0.6148 · brier 0.2131 · auc 0.728
+  real + jittered copy         acc 0.667 · logloss 0.6071 · brier 0.2100 · auc 0.729
+  real + column-shuffled rows  acc 0.669 · logloss 0.6178 · brier 0.2145 · auc 0.724
+
+## Final model: logreg, refit on 2002-2026
+  importance: elo_diff 0.33, elo_prob 0.31, spread_home 0.14, away_implied 0.11, home_implied 0.10, total_line 0.01

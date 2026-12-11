@@ -1,0 +1,11 @@
+catboost==1.2.5
+imbalanced-learn==0.14.2
+joblib==1.4.0
+lightgbm==4.7.0
+nflreadpy==0.1.5
+numpy==1.26.4
+pandas==2.2.2
+polars==2.2.0
+pyarrow==17.0.0
+scikit-learn==1.4.2
+scipy==1.17.1
