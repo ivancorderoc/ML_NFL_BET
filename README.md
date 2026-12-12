@@ -1,5 +1,7 @@
 # SIKER-BET · NFL winner model
 
+> **This repository has moved.** Training, the app, the specs and the experiments now live together in [SIKER-BET-ML](https://github.com/ivancorderoc/SIKER-BET-ML), and this one is no longer updated. The weekly retrain and the live site at [siker-bet-nnza.onrender.com](https://siker-bet-nnza.onrender.com) use that repository.
+
 Training code for the model behind [Siker-bet](https://github.com/ivancorderoc/SIKER-BET-ML): given an NFL game before kickoff, the probability that the home team wins.
 
 ## v2 (December 2026)
