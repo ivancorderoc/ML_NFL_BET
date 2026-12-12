@@ -4,6 +4,7 @@ joblib==1.4.0
 lightgbm==4.7.0
 nflreadpy==0.1.5
 numpy==1.26.4
+optuna==5.1.0
 pandas==2.2.2
 polars==2.2.0
 pyarrow==17.0.0

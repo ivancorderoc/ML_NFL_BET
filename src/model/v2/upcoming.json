@@ -1,0 +1,526 @@
+{
+ "generated": "2026-12-12T09:36",
+ "season": 2026,
+ "games": [
+  {
+   "game_id": "2026_14_ATL_CLE",
+   "week": 14,
+   "gameday": "2026-12-13",
+   "weekday": "Sunday",
+   "gametime_et": "13:00",
+   "home": "CLE",
+   "away": "ATL",
+   "favorite": "CLE",
+   "spread": -3.0,
+   "total": 35.5,
+   "injuries": {
+    "home": {
+     "report_out": true,
+     "qb": "Shedeur Sanders is expected to start instead of Deshaun Watson",
+     "starters": []
+    },
+    "away": {
+     "report_out": true,
+     "qb": "Andy Dalton is expected to start instead of Michael Penix Jr.",
+     "starters": [
+      {
+       "name": "Kyle Pitts",
+       "position": "TE",
+       "status": "Questionable"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "game_id": "2026_14_CHI_MIA",
+   "week": 14,
+   "gameday": "2026-12-13",
+   "weekday": "Sunday",
+   "gametime_et": "13:00",
+   "home": "MIA",
+   "away": "CHI",
+   "favorite": "CHI",
+   "spread": -15.5,
+   "total": 40.5,
+   "injuries": {
+    "home": {
+     "report_out": true,
+     "qb": null,
+     "starters": [
+      {
+       "name": "Austin Jackson",
+       "position": "T",
+       "status": "Doubtful"
+      }
+     ]
+    },
+    "away": {
+     "report_out": true,
+     "qb": null,
+     "starters": [
+      {
+       "name": "Colston Loveland",
+       "position": "TE",
+       "status": "Out"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "game_id": "2026_14_DEN_NYJ",
+   "week": 14,
+   "gameday": "2026-12-13",
+   "weekday": "Sunday",
+   "gametime_et": "13:00",
+   "home": "NYJ",
+   "away": "DEN",
+   "favorite": "DEN",
+   "spread": -3.0,
+   "total": 42.5,
+   "injuries": {
+    "home": {
+     "report_out": true,
+     "qb": null,
+     "starters": [
+      {
+       "name": "Jamien Sherwood",
+       "position": "LB",
+       "status": "Questionable"
+      }
+     ]
+    },
+    "away": {
+     "report_out": true,
+     "qb": null,
+     "starters": []
+    }
+   }
+  },
+  {
+   "game_id": "2026_14_HOU_WAS",
+   "week": 14,
+   "gameday": "2026-12-13",
+   "weekday": "Sunday",
+   "gametime_et": "13:00",
+   "home": "WAS",
+   "away": "HOU",
+   "favorite": "HOU",
+   "spread": -3.0,
+   "total": 45.5,
+   "injuries": {
+    "home": {
+     "report_out": true,
+     "qb": null,
+     "starters": [
+      {
+       "name": "Antonio Williams",
+       "position": "WR",
+       "status": "Out"
+      },
+      {
+       "name": "Charles Omenihu",
+       "position": "DE",
+       "status": "Out"
+      }
+     ]
+    },
+    "away": {
+     "report_out": true,
+     "qb": null,
+     "starters": [
+      {
+       "name": "Aireontae Ersery",
+       "position": "T",
+       "status": "Out"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "game_id": "2026_14_IND_PHI",
+   "week": 14,
+   "gameday": "2026-12-13",
+   "weekday": "Sunday",
+   "gametime_et": "13:00",
+   "home": "PHI",
+   "away": "IND",
+   "favorite": "PHI",
+   "spread": -3.0,
+   "total": 42.5,
+   "injuries": {
+    "home": {
+     "report_out": true,
+     "qb": null,
+     "starters": [
+      {
+       "name": "Riq Woolen",
+       "position": "CB",
+       "status": "Out"
+      },
+      {
+       "name": "Jeremiah Trotter Jr.",
+       "position": "LB",
+       "status": "Out"
+      },
+      {
+       "name": "Dallas Goedert",
+       "position": "TE",
+       "status": "Out"
+      }
+     ]
+    },
+    "away": {
+     "report_out": true,
+     "qb": "Anthony Richardson is expected to start instead of Daniel Jones",
+     "starters": []
+    }
+   }
+  },
+  {
+   "game_id": "2026_14_KC_CIN",
+   "week": 14,
+   "gameday": "2026-12-13",
+   "weekday": "Sunday",
+   "gametime_et": "13:00",
+   "home": "CIN",
+   "away": "KC",
+   "favorite": "KC",
+   "spread": -2.5,
+   "total": 48.5,
+   "injuries": {
+    "home": {
+     "report_out": true,
+     "qb": null,
+     "starters": []
+    },
+    "away": {
+     "report_out": true,
+     "qb": null,
+     "starters": []
+    }
+   }
+  },
+  {
+   "game_id": "2026_14_NO_CAR",
+   "week": 14,
+   "gameday": "2026-12-13",
+   "weekday": "Sunday",
+   "gametime_et": "13:00",
+   "home": "CAR",
+   "away": "NO",
+   "favorite": "CAR",
+   "spread": -5.5,
+   "total": 45.5,
+   "injuries": {
+    "home": {
+     "report_out": true,
+     "qb": null,
+     "starters": [
+      {
+       "name": "Patrick Jones II",
+       "position": "LB",
+       "status": "Out"
+      }
+     ]
+    },
+    "away": {
+     "report_out": true,
+     "qb": "Tyler Shough is listed out",
+     "starters": [
+      {
+       "name": "Martin Emerson",
+       "position": "CB",
+       "status": "Out"
+      },
+      {
+       "name": "Carl Granderson",
+       "position": "LB",
+       "status": "Questionable"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "game_id": "2026_14_TB_BAL",
+   "week": 14,
+   "gameday": "2026-12-13",
+   "weekday": "Sunday",
+   "gametime_et": "13:00",
+   "home": "BAL",
+   "away": "TB",
+   "favorite": "BAL",
+   "spread": -2.5,
+   "total": 43.5,
+   "injuries": {
+    "home": {
+     "report_out": true,
+     "qb": null,
+     "starters": [
+      {
+       "name": "Rashod Bateman",
+       "position": "WR",
+       "status": "Doubtful"
+      },
+      {
+       "name": "Trey Hendrickson",
+       "position": "LB",
+       "status": "Out"
+      },
+      {
+       "name": "Olaivavega Ioane",
+       "position": "G",
+       "status": "Questionable"
+      }
+     ]
+    },
+    "away": {
+     "report_out": true,
+     "qb": null,
+     "starters": [
+      {
+       "name": "Antoine Winfield Jr.",
+       "position": "S",
+       "status": "Out"
+      },
+      {
+       "name": "Cody Mauch",
+       "position": "G",
+       "status": "Questionable"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "game_id": "2026_14_TEN_DET",
+   "week": 14,
+   "gameday": "2026-12-13",
+   "weekday": "Sunday",
+   "gametime_et": "13:00",
+   "home": "DET",
+   "away": "TEN",
+   "favorite": "DET",
+   "spread": -10.0,
+   "total": 53.5,
+   "injuries": {
+    "home": {
+     "report_out": true,
+     "qb": null,
+     "starters": [
+      {
+       "name": "Penei Sewell",
+       "position": "T",
+       "status": "Out"
+      },
+      {
+       "name": "Derrick Moore",
+       "position": "DE",
+       "status": "Questionable"
+      },
+      {
+       "name": "Jahmyr Gibbs",
+       "position": "RB",
+       "status": "Questionable"
+      }
+     ]
+    },
+    "away": {
+     "report_out": true,
+     "qb": null,
+     "starters": [
+      {
+       "name": "Chandler Zavala",
+       "position": "G",
+       "status": "Questionable"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "game_id": "2026_14_LAC_LV",
+   "week": 14,
+   "gameday": "2026-12-13",
+   "weekday": "Sunday",
+   "gametime_et": "16:05",
+   "home": "LVR",
+   "away": "LAC",
+   "favorite": "LVR",
+   "spread": -3.0,
+   "total": 43.5,
+   "injuries": {
+    "home": {
+     "report_out": true,
+     "qb": null,
+     "starters": [
+      {
+       "name": "Brock Bowers",
+       "position": "TE",
+       "status": "Questionable"
+      }
+     ]
+    },
+    "away": {
+     "report_out": true,
+     "qb": null,
+     "starters": [
+      {
+       "name": "Daiyan Henley",
+       "position": "LB",
+       "status": "Out"
+      },
+      {
+       "name": "Travis Burke",
+       "position": "T",
+       "status": "Questionable"
+      },
+      {
+       "name": "Tre Harris",
+       "position": "WR",
+       "status": "Questionable"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "game_id": "2026_14_LA_SF",
+   "week": 14,
+   "gameday": "2026-12-13",
+   "weekday": "Sunday",
+   "gametime_et": "16:25",
+   "home": "SF",
+   "away": "LAR",
+   "favorite": "SF",
+   "spread": -5.5,
+   "total": 46.5,
+   "injuries": {
+    "home": {
+     "report_out": true,
+     "qb": null,
+     "starters": [
+      {
+       "name": "Dominick Puni",
+       "position": "G",
+       "status": "Questionable"
+      },
+      {
+       "name": "Upton Stout",
+       "position": "CB",
+       "status": "Questionable"
+      }
+     ]
+    },
+    "away": {
+     "report_out": true,
+     "qb": null,
+     "starters": [
+      {
+       "name": "Josh Wallace",
+       "position": "CB",
+       "status": "Doubtful"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "game_id": "2026_14_NYG_SEA",
+   "week": 14,
+   "gameday": "2026-12-13",
+   "weekday": "Sunday",
+   "gametime_et": "16:25",
+   "home": "SEA",
+   "away": "NYG",
+   "favorite": "SEA",
+   "spread": -9.5,
+   "total": 39.5,
+   "injuries": {
+    "home": {
+     "report_out": true,
+     "qb": null,
+     "starters": [
+      {
+       "name": "Abraham Lucas",
+       "position": "T",
+       "status": "Out"
+      },
+      {
+       "name": "Quenton Nelson",
+       "position": "G",
+       "status": "Questionable"
+      }
+     ]
+    },
+    "away": {
+     "report_out": true,
+     "qb": null,
+     "starters": []
+    }
+   }
+  },
+  {
+   "game_id": "2026_14_BUF_GB",
+   "week": 14,
+   "gameday": "2026-12-13",
+   "weekday": "Sunday",
+   "gametime_et": "20:20",
+   "home": "GB",
+   "away": "BUF",
+   "favorite": "BUF",
+   "spread": -2.5,
+   "total": 50.5,
+   "injuries": {
+    "home": {
+     "report_out": true,
+     "qb": null,
+     "starters": [
+      {
+       "name": "Sean Rhyan",
+       "position": "C",
+       "status": "Questionable"
+      },
+      {
+       "name": "Jacob Monk",
+       "position": "C",
+       "status": "Questionable"
+      }
+     ]
+    },
+    "away": {
+     "report_out": true,
+     "qb": null,
+     "starters": []
+    }
+   }
+  },
+  {
+   "game_id": "2026_14_PIT_JAX",
+   "week": 14,
+   "gameday": "2026-12-14",
+   "weekday": "Monday",
+   "gametime_et": "20:15",
+   "home": "JAX",
+   "away": "PIT",
+   "favorite": "JAX",
+   "spread": -6.5,
+   "total": 38.5,
+   "injuries": {
+    "home": {
+     "report_out": true,
+     "qb": null,
+     "starters": []
+    },
+    "away": {
+     "report_out": true,
+     "qb": "Mason Rudolph is expected to start instead of Aaron Rodgers",
+     "starters": []
+    }
+   }
+  }
+ ]
+}

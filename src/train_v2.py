@@ -3,6 +3,7 @@
     python train_v2.py                # full run on data/raw/nflverse_games.csv, writes model/v2/
     python train_v2.py --refresh      # download the latest games with nflreadpy first
     python train_v2.py --quick        # fewer search trials
+    python train_v2.py --search coarse-fine   # wide random search, then a narrow one (default: optuna)
 
 Split
     seasons 1999-2001  Elo warm-up only, never trained on
@@ -17,6 +18,7 @@ from pathlib import Path
 
 import joblib
 import lightgbm as lgb
+import optuna
 import numpy as np
 import pandas as pd
 from catboost import CatBoostClassifier
@@ -94,16 +96,61 @@ def fine_space(top_params):
     return space
 
 
-def cv_score(kind, params, d, feats):
-    """Expanding-window CV: train on every season before the validation season."""
+def cv_score(kind, params, d, feats, trial=None):
+    """Expanding-window CV: train on every season before the validation season.
+    With an Optuna trial, reports after each fold so bad trials stop early."""
     losses, accs = [], []
-    for s in CV_SEASONS:
+    for i, s in enumerate(CV_SEASONS):
         tr, va = d[d.season < s], d[d.season == s]
         m = make_model(kind, params).fit(tr[feats], tr.home_win)
         p = m.predict_proba(va[feats])[:, 1]
         losses.append(log_loss(va.home_win, p))
         accs.append(accuracy_score(va.home_win, p > 0.5))
+        if trial is not None:
+            trial.report(float(np.mean(losses)), i)
+            if trial.should_prune():
+                raise optuna.TrialPruned()
     return float(np.mean(losses)), float(np.mean(accs))
+
+
+OPTUNA_SPACE = {
+    "logreg": lambda t: {"C": t.suggest_float("C", 1e-4, 1e2, log=True)},
+    "lgbm": lambda t: {"learning_rate": t.suggest_float("learning_rate", 0.003, 0.2, log=True),
+                       "n_estimators": t.suggest_int("n_estimators", 100, 1500),
+                       "num_leaves": t.suggest_int("num_leaves", 3, 64),
+                       "min_child_samples": t.suggest_int("min_child_samples", 10, 400),
+                       "subsample": t.suggest_float("subsample", 0.5, 1.0),
+                       "colsample_bytree": t.suggest_float("colsample_bytree", 0.3, 1.0),
+                       "reg_lambda": t.suggest_float("reg_lambda", 1e-3, 30, log=True)},
+    "catboost": lambda t: {"learning_rate": t.suggest_float("learning_rate", 0.005, 0.2, log=True),
+                           "iterations": t.suggest_int("iterations", 150, 900),
+                           "depth": t.suggest_int("depth", 2, 8),
+                           "l2_leaf_reg": t.suggest_float("l2_leaf_reg", 0.5, 50, log=True)},
+}
+
+
+def search_optuna(kind, d, feats, n_trials, log):
+    """TPE sampler, same space and folds as the coarse-to-fine search; a median pruner
+    stops a trial once its running CV loss is worse than the median after the first fold."""
+    accs = {}
+
+    def objective(trial):
+        ll, acc = cv_score(kind, OPTUNA_SPACE[kind](trial), d, feats, trial)
+        accs[trial.number] = acc
+        return ll
+
+    optuna.logging.set_verbosity(optuna.logging.WARNING)
+    study = optuna.create_study(direction="minimize", sampler=optuna.samplers.TPESampler(seed=RNG),
+                                pruner=optuna.pruners.MedianPruner(n_startup_trials=5, n_warmup_steps=1))
+    t0 = time.time()
+    study.optimize(objective, n_trials=n_trials)
+    done = [t for t in study.trials if t.state == optuna.trial.TrialState.COMPLETE]
+    pruned = len(study.trials) - len(done)
+    log(f"  {kind:8s} optuna {n_trials:3d} trials in {time.time() - t0:5.0f}s · {pruned} pruned · best logloss {study.best_value:.4f} acc {accs[study.best_trial.number]:.3f}")
+    trials = [{"stage": "optuna" if t in done else "pruned", "params": t.params,
+               "logloss": t.value if t in done else np.nan, "acc": accs.get(t.number, np.nan)} for t in study.trials]
+    best = {"stage": "optuna", "params": study.best_params, "logloss": study.best_value, "acc": accs[study.best_trial.number]}
+    return best, trials
 
 
 def search(kind, d, feats, n_coarse, n_fine, log):
@@ -129,6 +176,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--refresh", action="store_true", help="download the latest games with nflreadpy")
+    ap.add_argument("--search", choices=["optuna", "coarse-fine"], default="optuna")
     args = ap.parse_args()
     n_coarse = {"logreg": 20, "lgbm": 40, "catboost": 20}
     n_fine = {"logreg": 15, "lgbm": 25, "catboost": 12}
@@ -206,17 +254,22 @@ def main():
     report["chosen_feature_set"] = chosen
     log(f"  chosen by CV (app-servable only): {chosen}")
 
-    # 4. Coarse-to-fine search per model, on the app features
-    log(f"\n## Coarse-to-fine search ({chosen})")
+    # 4. Hyperparameter search per model, same budget for both methods
+    log(f"\n## {'Optuna' if args.search == 'optuna' else 'Coarse-to-fine'} search ({chosen})")
     feats = sets[chosen]
     best = {}
-    report["search"] = {}
+    report["search"] = {"method": args.search}
     for kind in ("logreg", "lgbm", "catboost"):
-        b, trials = search(kind, train, feats, n_coarse[kind], n_fine[kind], log)
+        if args.search == "optuna":
+            b, trials = search_optuna(kind, train, feats, n_coarse[kind] + n_fine[kind], log)
+            report["search"][kind] = {"best": b, "n_trials": len(trials),
+                                      "pruned": sum(t["stage"] == "pruned" for t in trials)}
+        else:
+            b, trials = search(kind, train, feats, n_coarse[kind], n_fine[kind], log)
+            report["search"][kind] = {"best": b, "n_trials": len(trials),
+                                      "coarse_best": min(t["logloss"] for t in trials if t["stage"] == "coarse"),
+                                      "fine_best": min(t["logloss"] for t in trials if t["stage"] == "fine")}
         best[kind] = b
-        report["search"][kind] = {"best": b, "n_trials": len(trials),
-                                  "coarse_best": min(t["logloss"] for t in trials if t["stage"] == "coarse"),
-                                  "fine_best": min(t["logloss"] for t in trials if t["stage"] == "fine")}
         pd.DataFrame([{**t["params"], "stage": t["stage"], "logloss": t["logloss"], "acc": t["acc"]} for t in trials]) \
             .to_csv(OUT / f"search_{kind}.csv", index=False)
 

@@ -19,25 +19,22 @@ games: train 4796 (2002-2019) · test 1881 (2020-2026, up to 2026-12-10)
   no market (Elo, form, context)  CV logloss 0.6261 acc 0.644 | test acc 0.634 logloss 0.6371
   chosen by CV (app-servable only): lines + Elo
 
-## Coarse-to-fine search (lines + Elo)
-  logreg   coarse  20 trials in     1s · stage best logloss 0.6093 acc 0.661 · overall best 0.6093
-  logreg   fine    15 trials in     1s · stage best logloss 0.6093 acc 0.661 · overall best 0.6093
-  lgbm     coarse  40 trials in    57s · stage best logloss 0.6142 acc 0.660 · overall best 0.6142
-  lgbm     fine    25 trials in    22s · stage best logloss 0.6148 acc 0.658 · overall best 0.6142
-  catboost coarse  20 trials in    75s · stage best logloss 0.6128 acc 0.660 · overall best 0.6128
-  catboost fine    12 trials in    41s · stage best logloss 0.6124 acc 0.658 · overall best 0.6124
+## Optuna search (lines + Elo)
+  logreg   optuna  35 trials in     2s · 13 pruned · best logloss 0.6093 acc 0.661
+  lgbm     optuna  65 trials in    72s · 33 pruned · best logloss 0.6132 acc 0.661
+  catboost optuna  32 trials in    43s · 16 pruned · best logloss 0.6118 acc 0.656
 
 ## Tuned models on the test seasons
   logreg                   acc 0.667 · logloss 0.6079 · brier 0.2103 · auc 0.728
-  lgbm                     acc 0.669 · logloss 0.6089 · brier 0.2109 · auc 0.724
-  catboost                 acc 0.668 · logloss 0.6065 · brier 0.2098 · auc 0.728
-  blend of the three       acc 0.666 · logloss 0.6066 · brier 0.2099 · auc 0.728
+  lgbm                     acc 0.667 · logloss 0.6074 · brier 0.2102 · auc 0.728
+  catboost                 acc 0.671 · logloss 0.6069 · brier 0.2101 · auc 0.726
+  blend of the three       acc 0.667 · logloss 0.6062 · brier 0.2098 · auc 0.728
 
   accuracy by season (blend vs betting favorite)
-    2020  model 0.672 · favorite 0.672 · 268 games
-    2021  model 0.620 · favorite 0.623 · 284 games
-    2022  model 0.667 · favorite 0.663 · 282 games
-    2023  model 0.670 · favorite 0.674 · 285 games
+    2020  model 0.668 · favorite 0.672 · 268 games
+    2021  model 0.627 · favorite 0.623 · 284 games
+    2022  model 0.670 · favorite 0.663 · 282 games
+    2023  model 0.674 · favorite 0.674 · 285 games
     2024  model 0.702 · favorite 0.705 · 285 games
     2025  model 0.658 · favorite 0.658 · 284 games
     2026  model 0.674 · favorite 0.679 · 193 games
