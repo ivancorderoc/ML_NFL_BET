@@ -83,7 +83,7 @@ def run(name, model, cols):
 
 
 num = make_pipeline(SimpleImputer(strategy="median"), StandardScaler())
-cat = dict(verbose=0, random_seed=42, thread_count=2, depth=4, iterations=400, learning_rate=0.03)
+cat = dict(verbose=0, random_seed=42, thread_count=2, allow_writing_files=False, depth=4, iterations=400, learning_rate=0.03)
 run("logistic, lines + Elo, no team", T.make_model("logreg", {"C": 0.1}), base)
 run("logistic + teams label-encoded (as numbers)", T.make_model("logreg", {"C": 0.1}), base + ["home_lbl", "away_lbl"])
 run("logistic + teams one-hot", make_pipeline(ColumnTransformer([("num", num, base), ("team", OneHotEncoder(handle_unknown="ignore"), ["home_team", "away_team"])]),

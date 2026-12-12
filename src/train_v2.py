@@ -62,7 +62,7 @@ def make_model(kind, params):
     if kind == "lgbm":
         return lgb.LGBMClassifier(random_state=RNG, verbose=-1, n_jobs=2, subsample_freq=1, **params)
     if kind == "catboost":
-        return CatBoostClassifier(random_seed=RNG, verbose=0, thread_count=2, **params)
+        return CatBoostClassifier(random_seed=RNG, verbose=0, thread_count=2, allow_writing_files=False, **params)
     raise ValueError(kind)
 
 
